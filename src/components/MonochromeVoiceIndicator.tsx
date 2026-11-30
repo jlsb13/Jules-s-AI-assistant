@@ -1,11 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export type CallState =
-  | "idle"
-  | "CONNECTING…"
-  | "LISTENING"
-  | "SPEAKING"
-  | "CALL ENDED";
+import type { CallState } from "../hooks/useVoiceCall";
 
 interface MonochromeVoiceIndicatorProps {
   callState: CallState;
@@ -28,15 +23,15 @@ export function MonochromeVoiceIndicator({
 
     if (
       prefersReducedMotion ||
-      (callState !== "SPEAKING" && callState !== "LISTENING")
+      (callState !== "speaking" && callState !== "listening")
     ) {
       if (lineRef.current) {
         lineRef.current.style.transform = "scaleX(1)";
-        lineRef.current.style.opacity = callState === "CONNECTING…" ? "0.45" : "0.25";
+        lineRef.current.style.opacity = callState === "connecting" ? "0.45" : "0.25";
       }
       if (ringRef.current) {
         ringRef.current.style.transform = "scale(1)";
-        ringRef.current.style.opacity = callState === "CONNECTING…" ? "0.35" : "0.18";
+        ringRef.current.style.opacity = callState === "connecting" ? "0.35" : "0.18";
       }
       return;
     }
@@ -46,7 +41,7 @@ export function MonochromeVoiceIndicator({
 
     const tick = () => {
       const activeAnalyser =
-        callState === "SPEAKING" ? outputAnalyser : micAnalyser;
+        callState === "speaking" ? outputAnalyser : micAnalyser;
 
       let avg = 0;
       if (activeAnalyser) {
@@ -62,14 +57,14 @@ export function MonochromeVoiceIndicator({
         const scaleX = 0.45 + Math.min(1, avg * 2.2) * 0.55;
         lineRef.current.style.transform = `scaleX(${scaleX.toFixed(3)})`;
         lineRef.current.style.opacity =
-          callState === "SPEAKING" ? "0.9" : "0.55";
+          callState === "speaking" ? "0.9" : "0.55";
       }
 
       if (ringRef.current) {
         const scale = 1 + Math.min(0.45, avg * 1.15);
         ringRef.current.style.transform = `scale(${scale.toFixed(3)})`;
         ringRef.current.style.opacity =
-          callState === "SPEAKING" ? "0.45" : "0.25";
+          callState === "speaking" ? "0.45" : "0.25";
       }
 
       rafId = requestAnimationFrame(tick);
@@ -89,13 +84,13 @@ export function MonochromeVoiceIndicator({
         <div
           ref={ringRef}
           className={`absolute inset-0 rounded-full border border-[#111111] transition-opacity duration-200 ${
-            callState === "SPEAKING" ? "animate-soft-pulse" : ""
+            callState === "speaking" || callState === "connecting" ? "animate-soft-pulse" : ""
           }`}
           style={{ opacity: 0.18 }}
         />
         <div
           className={`h-2 w-2 rounded-full bg-[#111111] transition-opacity duration-200 ${
-            callState === "SPEAKING" || callState === "LISTENING"
+            callState === "speaking" || callState === "listening"
               ? "opacity-90"
               : "opacity-30"
           }`}
