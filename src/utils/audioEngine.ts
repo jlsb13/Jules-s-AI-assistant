@@ -65,12 +65,25 @@ export class PcmStreamPlayer {
   private onPlaybackChange?: (isPlaying: boolean) => void;
 
   constructor(onPlaybackChange?: (isPlaying: boolean) => void) {
-    this.ctx = new AudioContext({ sampleRate: 24000 });
+    // Default device rate (most robust on iOS); 24 kHz buffers are resampled by the browser.
+    const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    this.ctx = new Ctor();
     this.analyser = this.ctx.createAnalyser();
     this.analyser.fftSize = 64;
     this.analyser.smoothingTimeConstant = 0.8;
     this.analyser.connect(this.ctx.destination);
     this.onPlaybackChange = onPlaybackChange;
+  }
+
+  /** Call synchronously inside the click handler so mobile browsers allow audio. */
+  unlock(): Promise<void> {
+    // Play one silent frame: required by some iOS versions to really unlock output.
+    const silent = this.ctx.createBuffer(1, 1, 24000);
+    const src = this.ctx.createBufferSource();
+    src.buffer = silent;
+    src.connect(this.ctx.destination);
+    src.start();
+    return this.resume();
   }
 
   getAnalyser(): AnalyserNode {

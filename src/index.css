@@ -3,20 +3,83 @@
 @theme {
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-paper: #f7f5f2;
+  --color-ink: #111111;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     font-weight: 300;
-    background-color: #f7f5f2;
-    color: #111111;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
-  h1,
-  h2,
+  body {
+    background-color: var(--color-paper);
+    overflow-x: hidden;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
   .font-editorial {
     font-family: var(--font-display);
+  }
+
+  /* Small uppercase, widely letter-spaced labels */
+  .label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  /* Thin outlined pill button */
+  .pill {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-ink);
+    border-radius: 9999px;
+    padding: 0.75rem 2rem;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .pill:hover,
+  .pill-solid {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .pill-solid:hover {
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .pill:focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 
@@ -37,6 +100,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-soft-pulse {
     animation: none;
   }
