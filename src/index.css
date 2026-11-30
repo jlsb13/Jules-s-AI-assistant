@@ -3,20 +3,97 @@
 @theme {
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-paper: #f7f5f2;
+  --color-ink: #111111;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     font-weight: 300;
-    background-color: #f7f5f2;
-    color: #111111;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    overflow-x: hidden;
   }
 
   h1,
   h2,
+  h3,
   .font-editorial {
     font-family: var(--font-display);
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  @media (max-width: 767px) {
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  /* Small caps label with wide letter-spacing */
+  .caps {
+    font-size: 10.5px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+  }
+
+  .btn-line {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-ink);
+    border-radius: 9999px;
+    padding: 0.75rem 2rem;
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 200ms,
+      color 200ms;
+  }
+  .btn-line:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-line:focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+  .btn-line.is-filled {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-line.is-filled:hover {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -36,8 +113,42 @@
   animation: gentlePulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 0.9;
+  }
+}
+
+.animate-nudge {
+  animation: nudge 2.6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade {
+  animation: fadeIn 220ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-soft-pulse {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-soft-pulse,
+  .animate-nudge,
+  .animate-fade {
     animation: none;
   }
 }
