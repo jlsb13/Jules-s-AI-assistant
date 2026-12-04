@@ -375,12 +375,25 @@ $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)
 /* ---------- voice ---------- */
 const setS=(s,label)=>{call.dataset.s=s;$("#status").textContent=label??(T[lang].s[s]||"")};
 function show(you,text){const b=$("#bubble");b.innerHTML="";if(you){const y=document.createElement("span");y.className="you";y.textContent=`${T[lang].you} : ${you}`;b.appendChild(y)}b.appendChild(document.createTextNode(text))}
+let utt=null,ttsTimer=null;
+const inApp=/FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|LinkedInApp|GSA\//i.test(navigator.userAgent);
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang));return vs.find(v=>/thomas|daniel|nicolas|paul|henri|male|homme|guy|alex|fred|aaron|arthur/i.test(v.name))||vs.find(v=>v.localService)||vs[0]}
 function speak(text){
   setS("speaking");
-  const done=()=>{if(callOn){setS("ready");btn.textContent=T[lang].talk}};
+  const done=()=>{clearTimeout(ttsTimer);if(callOn&&call.dataset.s==="speaking"){setS("ready");btn.textContent=T[lang].talk}};
   if(tts)return tts.speak(text,{voice:"rounded",language:lang==="fr"?"fr-FR":"en"}).then(done,done);
-  if("speechSynthesis" in window)return new Promise(res=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==="fr"?"fr-FR":"en-US";const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(lang));const v=vs.find(v=>/thomas|daniel|nicolas|paul|male|homme|guy|alex|fred/i.test(v.name))||vs[0];if(v)u.voice=v;u.onend=u.onerror=()=>{done();res()};speechSynthesis.speak(u)});
-  done();return Promise.resolve();
+  if(!("speechSynthesis" in window)){done();return Promise.resolve()}
+  return new Promise(res=>{
+    const go=()=>{
+      utt=new SpeechSynthesisUtterance(text);u=utt;
+      u.lang=lang==="fr"?"fr-FR":"en-US";const v=pickVoice();if(v)u.voice=v;u.rate=1;
+      u.onend=u.onerror=()=>{done();res()};
+      speechSynthesis.resume();speechSynthesis.speak(u);
+      clearTimeout(ttsTimer);ttsTimer=setTimeout(()=>{done();res()},Math.max(4000,text.length*95));
+    };
+    let u;
+    if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,120)}else go();
+  });
 }
 async function answerVoice(q){
   if(!q.trim()){setS("ready");btn.textContent=T[lang].talk;return}
@@ -388,21 +401,35 @@ async function answerVoice(q){
   const a=await ask(q,true);show(q,a);addMsg("bot",a);await speak(a);
 }
 function stopListening(){clearTimeout(silence);if(dict)dict.stop().catch(()=>{});else if(rec)try{rec.stop()}catch(e){}}
+function voiceErr(code){
+  const fr=lang==="fr";
+  const M={"not-allowed":fr?"Micro refusé. Autorisez le micro (cadenas à gauche de l'adresse) puis réessayez, ou utilisez le chat.":"Microphone blocked. Allow it (padlock left of the address) and try again, or use the chat.",
+  "service-not-allowed":fr?"La reconnaissance vocale est désactivée. Sur iPhone : Réglages → Siri → activez « Siri » / la dictée, puis réessayez dans Safari.":"Speech recognition is disabled. On iPhone: Settings → Siri → turn on Siri / dictation, then retry in Safari.",
+  "no-speech":fr?"Je n'ai rien entendu. Appuyez et parlez un peu plus près du micro.":"I didn't hear anything. Tap and speak a bit closer to the mic.",
+  "audio-capture":fr?"Aucun micro détecté sur cet appareil.":"No microphone found on this device.",
+  "network":fr?"La reconnaissance vocale a besoin d'Internet. Vérifiez la connexion.":"Speech recognition needs internet. Check your connection.",
+  "unsupported":fr?"Ce navigateur ne gère pas la voix. Ouvrez le site dans Chrome, Edge ou Safari, ou utilisez le chat.":"This browser doesn't support voice. Open the site in Chrome, Edge or Safari, or use the chat.",
+  "inapp":fr?"Vous êtes dans le navigateur d'une appli. Ouvrez le lien dans Safari ou Chrome (menu ⋯ → Ouvrir dans le navigateur) pour parler à JUL-E.":"You're in an in-app browser. Open the link in Safari or Chrome (⋯ menu → Open in browser) to talk to JUL-E."};
+  setS("ready",(M[code]||(fr?"Erreur micro : ":"Mic error: ")+code));btn.textContent=T[lang].talk;
+}
 function listen(){
-  heard="";setS("listening");btn.textContent=T[lang].stop;
+  heard="";
   if(tts)try{tts.stop()}catch(e){}
-  if("speechSynthesis" in window)speechSynthesis.cancel();
-  if(dict){dict.start().catch(()=>{setS("idle",T[lang].s.denied);btn.textContent=T[lang].talk});return}
-  if(SR){rec=new SR();rec.lang=lang==="fr"?"fr-FR":"en-US";rec.interimResults=true;rec.continuous=false;
-    rec.onresult=e=>{let f="",p="";for(const r of e.results)(r.isFinal?(f+=r[0].transcript):(p+=r[0].transcript));heard=f||p;show(heard,"")};
-    rec.onerror=e=>{if(e.error==="not-allowed")setS("idle",T[lang].s.denied)};
-    rec.onend=()=>{if(call.dataset.s==="listening")answerVoice(heard)};
-    try{rec.start()}catch(e){}}
+  if("speechSynthesis" in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();
+  if(dict){setS("listening");btn.textContent=T[lang].stop;dict.start().catch(()=>voiceErr("not-allowed"));return}
+  if(!SR){voiceErr(inApp?"inapp":"unsupported");return}
+  setS("listening");btn.textContent=T[lang].stop;
+  rec=new SR();rec.lang=lang==="fr"?"fr-FR":"en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  let failed=false;
+  rec.onresult=e=>{let f="",p="";for(const r of e.results)(r.isFinal?(f+=r[0].transcript):(p+=r[0].transcript));heard=f||p;show(heard,"")};
+  rec.onerror=e=>{if(e.error==="aborted")return;failed=true;voiceErr(e.error)};
+  rec.onend=()=>{if(failed)return;if(call.dataset.s==="listening"){if(heard.trim())answerVoice(heard);else voiceErr("no-speech")}};
+  try{rec.start()}catch(e){voiceErr("not-allowed")}
 }
 btn.addEventListener("click",()=>{
   if(!callOn){callOn=true;endBtn.hidden=false;const g=T[lang].greet;show("",g);speak(g);return}
   const s=call.dataset.s;
-  if(s==="listening"){stopListening();if(!dict&&!rec)answerVoice(heard);return}
+  if(s==="listening"){stopListening();return}
   if(s!=="thinking")listen();
 });
 endBtn.addEventListener("click",()=>{callOn=false;stopListening();if(tts)try{tts.stop()}catch(e){};if("speechSynthesis" in window)speechSynthesis.cancel();setS("ended");btn.textContent=T[lang].start;endBtn.hidden=true});
@@ -427,6 +454,8 @@ if(window.claude&&claude.use){
     d.onState(({state})=>{if(state==="idle"&&call.dataset.s==="listening")answerVoice(heard)});
   });
 }
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
+if(!SR&&!window.claude){$("#voiceNote").hidden=false;if(inApp)$("#voiceNote").textContent=lang==="fr"?"Ouvrez ce lien dans Safari ou Chrome pour parler à JUL-E (menu ⋯ → Ouvrir dans le navigateur).":"Open this link in Safari or Chrome to talk to JUL-E (⋯ menu → Open in browser)."}
 setTimeout(()=>{if(!dict&&!SR)$("#voiceNote").hidden=false},10500);
 }
 </script>
