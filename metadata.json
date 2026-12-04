@@ -1,6 +1,0 @@
-{
-  "name": "Jules Beaume — Press Office | JULES AI",
-  "description": "Personal voice press attaché for Jules Beaume — Art direction, brand strategy, fashion and luxury.",
-  "requestFramePermissions": ["microphone"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
