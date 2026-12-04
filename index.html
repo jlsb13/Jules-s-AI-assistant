@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jules Beaume — JUL-E</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+/* VOICE: confident, editorial, streetwear meets luxury — Jules' own portfolio identity
+   IDEA: his portfolio magazine turned into a living site, with a press attaché you can call
+   PICTURE: his cover portrait beside a pulsing call orb
+   COLOUR and TYPE: warm paper #F2EEE9, brick red #B8321E, ink #111; Bowlby One + Cormorant Garamond + Inter
+   LAYOUT: call first, chat second, then about / projects / CV / contact as full-width bands */
+:root{color-scheme:light;--paper:#F2EEE9;--red:#B8321E;--red2:#D2452F;--ink:#111;--soft:#E6DFD6;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:.98;margin:0;text-transform:uppercase;color:var(--red)}
+h3{margin:0}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav .logo{font-family:"Bowlby One",Impact,sans-serif;font-size:18px;text-decoration:none;margin-right:auto;letter-spacing:.02em}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color:#f19a87}
+.lang{display:flex;border:1px solid #fff6;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:6px 12px;font-size:13px;font-weight:600;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--red)}
+@media(max-width:720px){nav .links{display:none}}
+</style>
+<nav>
+  <a class="logo" href="#agent">Jules Beaume</a>
+  <div class="links">
+    <a href="#agent" data-t="navAgent">Agent</a><a href="#chat">Chat</a><a href="#about" data-t="navAbout">À propos</a><a href="#portfolio">Portfolio</a><a href="#cv">CV</a><a href="#contact">Contact</a>
+  </div>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</nav>
+
+<style>
+#agent{padding-top:clamp(32px,5vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.kicker{font-size:clamp(15px,1.4vw,18px);margin:0 0 12px;color:#555}
+.hero h1{font-size:clamp(54px,8.4vw,118px)}
+.tag{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(20px,2vw,24px);line-height:1.35;margin:16px 0 26px;max-width:32ch}
+.call{background:var(--ink);color:#fff;border-radius:22px;padding:22px;display:grid;gap:16px}
+.call-top{display:flex;align-items:center;gap:16px}
+.orb{width:74px;height:74px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3a58f,var(--red2) 55%,#7d1f12);position:relative}
+.orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--red2);opacity:0}
+.call[data-s=speaking] .orb::after,.call[data-s=listening] .orb::after{animation:pulse 1.3s ease-out infinite}
+.call[data-s=listening] .orb{background:radial-gradient(circle at 35% 30%,#fff,var(--soft) 55%,#c9bdb0)}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.who b{display:block;font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.02em}
+.who span{font-size:14px;opacity:.75}
+.status{font-size:13px;font-weight:600;color:#f19a87;min-height:20px;letter-spacing:.04em}
+.bubble{background:#1e1e1e;border-radius:14px;padding:14px 16px;min-height:72px;font-size:15px;line-height:1.55}
+.bubble .you{display:block;font-size:13px;opacity:.6;margin-bottom:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:14px 24px;min-height:48px;font-weight:600;font-size:15px}
+.btn.main{background:var(--red);color:#fff;flex:1 1 220px}
+.btn.main:hover{background:var(--red2)}
+.btn.ghost{background:none;color:#fff;border:1px solid #fff5}
+.btn[hidden]{display:none}
+.note{font-size:13px;opacity:.75;margin:0}
+.pic{border-radius:22px;overflow:hidden;min-height:440px;background:var(--soft)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:8% 50%;display:block}
+.down{display:inline-block;margin-top:26px;font-size:14px;text-decoration:none;color:#555}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.pic{min-height:260px;max-height:320px;order:-1}.pic img{object-position:8% 30%}}
+</style>
+<header id="agent" class="band">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker serif" data-t="kicker">Communication · Mode · Luxe · IA</p>
+      <h1>Jules<br>Beaume</h1>
+      <p class="tag" data-t="tag">Penser une marque comme une histoire. Posez vos questions à mon attaché de presse IA.</p>
+      <div class="call" id="call" data-s="idle">
+        <div class="call-top">
+          <div class="orb" aria-hidden="true"></div>
+          <div class="who"><b>JUL-E</b><span data-t="role">L'attaché de presse de Jules</span></div>
+        </div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="bubble" id="bubble" aria-live="polite"></div>
+        <div class="actions">
+          <button class="btn main" id="mainBtn" type="button">Parler à JUL-E</button>
+          <button class="btn ghost" id="endBtn" type="button" data-t="end" hidden>Terminer</button>
+        </div>
+        <p class="note" id="voiceNote" hidden data-t="noVoice"></p>
+      </div>
+      <a class="down" href="#chat" data-t="down">↓ Ou écrivez-lui</a>
+    </div>
+    <div class="pic"><img src="img/p-01.jpg" alt="Jules Beaume, couverture de son portfolio"></div>
+  </div>
+</header>
+
+<style>
+#chat{background:var(--ink);color:#fff}
+#chat h2{font-size:clamp(34px,5vw,56px);margin-bottom:8px;color:#f19a87}
+.sub{margin:0 0 22px;max-width:60ch;opacity:.85}
+.chatbox{background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(14px,2.4vw,24px);display:grid;gap:14px;max-width:860px}
+.log{display:grid;gap:10px;max-height:420px;overflow-y:auto;padding-right:4px}
+.msg{max-width:84%;padding:11px 15px;border-radius:16px;font-size:15px;white-space:pre-wrap}
+.msg.bot{background:#fff;justify-self:start;border-bottom-left-radius:4px}
+.msg.me{background:var(--red);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:none;border:1.5px solid var(--red);color:var(--red);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip:hover{background:var(--red);color:#fff}
+.inrow{display:flex;gap:8px}
+.inrow input{flex:1;font:inherit;font-size:16px;border:1.5px solid #d6cdc2;border-radius:999px;padding:12px 18px;min-height:48px;background:#fff}
+.inrow input:focus{border-color:var(--red);outline:none}
+.inrow .btn{background:var(--red);color:#fff}
+</style>
+<section id="chat" class="band">
+  <div class="wrap">
+    <h2 data-t="chatTitle">Ou écrivez-lui</h2>
+    <p class="sub" data-t="chatSub"></p>
+    <div class="chatbox">
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="inrow" id="form">
+        <input id="q" autocomplete="off" aria-label="Message">
+        <button class="btn" type="submit" data-t="send">Envoyer</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.ttl{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ttl h2{font-size:clamp(40px,6vw,76px)}
+.ttl .serif{font-size:clamp(22px,2.6vw,34px)}
+.intro{font-size:clamp(17px,1.6vw,20px);max-width:64ch;margin:0 0 34px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:#cfc5b9;border:1px solid #cfc5b9;border-radius:18px;overflow:hidden}
+.fact{background:var(--paper);padding:20px}
+.fact h3{font-size:12px;font-weight:600;color:var(--red);margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase}
+.fact p{margin:0;font-size:15px}
+.big{display:flex;align-items:center;gap:18px;margin:40px 0 0;background:var(--red);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px)}
+.big b{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:clamp(56px,8vw,96px);line-height:1}
+.big p{margin:0;font-size:clamp(16px,1.6vw,19px)}
+.insp{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.insp div{border-top:3px solid var(--ink);padding-top:12px}
+.insp h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:500;margin-bottom:6px}
+.insp p{margin:0}
+</style>
+<section id="about" class="band">
+  <div class="wrap">
+    <div class="ttl"><h2 data-t="aboutTitle">À propos</h2><span class="serif" data-t="aboutSub">de moi</span></div>
+    <p class="intro" data-t="aboutIntro"></p>
+    <div class="facts" id="facts"></div>
+    <div class="big"><b>50</b><p data-t="drop"></p></div>
+    <div class="insp" id="insp"></div>
+  </div>
+</section>
+
+<style>
+#portfolio{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{background:var(--paper);border:0;border-radius:18px;overflow:hidden;text-align:left;color:var(--ink);padding:0;display:flex;flex-direction:column;box-shadow:0 1px 0 #0001}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s}
+.card:hover img{transform:scale(1.03)}
+.card div{padding:16px 18px 20px}
+.card h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:24px;color:var(--red);margin-bottom:6px;text-transform:uppercase}
+.card p{margin:0;font-size:14px;color:#444}
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.lb-track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:16px}
+.lb-track img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain}
+.lb-bar{display:flex;justify-content:center;gap:10px;padding:12px}
+.lb-bar button{background:#fff;color:#000;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:600}
+</style>
+<section id="portfolio" class="band">
+  <div class="wrap">
+    <div class="ttl"><h2>Portfolio</h2><span class="serif" data-t="pfSub2">mes projets</span></div>
+    <p class="intro" data-t="pfSub"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Portfolio">
+  <div class="lb-track" id="track" tabindex="0"></div>
+  <div class="lb-bar"><button type="button" id="prev">←</button><button type="button" id="close" data-t="close">Fermer</button><button type="button" id="next">→</button></div>
+</div>
+
+<style>
+.cvgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cvgrid h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.item{margin-bottom:20px}
+.item b{display:block}
+.item .when{font-size:13px;font-weight:600;color:var(--red)}
+.item p{margin:4px 0 0;font-size:15px;color:#333}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tags span{background:#fff;border:1px solid #d6cdc2;border-radius:999px;padding:6px 12px;font-size:14px}
+@media(max-width:800px){.cvgrid{grid-template-columns:1fr}}
+</style>
+<section id="cv" class="band">
+  <div class="wrap">
+    <div class="ttl"><h2>CV</h2><span class="serif">Curriculum Vitae</span></div>
+    <div class="cvgrid">
+      <div>
+        <h3 data-t="exp">Expériences</h3><div id="exp"></div>
+        <h3 data-t="edu">Formation</h3><div id="edu"></div>
+      </div>
+      <div>
+        <h3 data-t="skillsT">Compétences</h3><div class="tags" id="skills"></div>
+        <h3 data-t="toolsT">Outils</h3><div class="tags" id="tools"></div>
+        <h3 data-t="langsT">Langues</h3><div class="tags" id="langs"></div>
+        <h3 data-t="intT">Centres d'intérêt</h3><div class="tags" id="ints"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--red);color:#fff}
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:end}
+#contact h2{color:#fff;font-size:clamp(44px,7vw,92px)}
+#contact .serif{font-size:clamp(22px,2.6vw,32px);display:block;margin-top:6px}
+.cl{font-size:clamp(17px,1.8vw,21px);display:grid;gap:8px}
+.cl a{text-decoration:none;border-bottom:1px solid #fff8;justify-self:start}
+footer{background:var(--ink);color:#aaa;font-size:13px;padding:18px max(5vw,16px);text-align:center}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section id="contact" class="band">
+  <div class="wrap ct">
+    <div><h2>Contact</h2><span class="serif" data-t="ctSub">pour un nouvel ÉPISODE.</span></div>
+    <div class="cl">
+      <a href="mailto:jules.beaume@gmail.com">jules.beaume@gmail.com</a>
+      <a href="https://www.linkedin.com/search/results/all/?keywords=Jules%20Beaume">LinkedIn — Jules Beaume</a>
+      <a href="https://episodeshop.com">episodeshop.com</a>
+    </div>
+  </div>
+</section>
+<footer data-t="footer"></footer>
+
+<script>
+{
+/* ===== Optional, for hosting outside Claude (e.g. GitHub Pages): put a Gemini API key here
+   (restrict it to your site's URL in Google Cloud). Leave empty to use the built-in answers. */
+const GEMINI_API_KEY = "";
+const GEMINI_MODEL = "gemini-2.5-flash";
+
+const KB = `JULES BEAUME — facts (only use these; never invent):
+- 22 years old, French. Based between Paris and Aix-en-Provence; grew up in a village between Aix-en-Provence and Marseille. Driving licence. Email jules.beaume@gmail.com, LinkedIn: Jules Beaume, brand site episodeshop.com.
+- Positioning: communication & brand strategy for fashion and luxury, between storytelling, content and generative AI. Ambition: art direction and brand strategy in fashion and luxury. New York goal: settle there and grow ÉPISODE. and other projects.
+- Education: Master in Strategic Marketing, EFAP Paris (2025–2027), including a semester at NYIT, New York Institute of Technology (January–September 2027). BUT GEA (business management), GEMA track — management, entrepreneurship and business management — IUT Aix-Marseille (2022–2025). Inside LVMH certification: Creation & Branding (2025), plus generative AI & prompt engineering.
+- Founder of ÉPISODE. (since 2026): independent clothing brand built from A to Z with strong storytelling — brand strategy, art direction, product design, Shopify e-commerce, marketing and content. First drop: limited edition of 50 numbered and signed pieces, sold online and through a retailer in Aix-en-Provence. Directed shootings, managed social media, premium visual positioning.
+- Founder & director of Provencom (2025): communication agency — websites, digital strategy, branding, digital campaigns, client support; clients from restaurants to fashion and events.
+- Experience: Les Quatre Tours (2026) — 6-month internship then fixed-term contract: digital strategy, content, community management, print and AI projects. Atelier Mirabeau, Aix-en-Provence (2025) — 3-month internship: community management, organising shootings, communication strategy. Barnes International, Miami (2024) — communication officer intern for a luxury real-estate agency: newsletter, digital content, luxury marketing, social media. Maison Zilli, Lyon (2023) — internship at the ultra-luxury menswear house: wrote the book of the new collection and trained sales staff. Educ Sports 13 (since 2022) — board-sports coach for kids in freestyle scooter (French championship level).
+- Skills: brand strategy, storytelling, visual identity, social media, content creation (photo, video), project management, partnerships, events, entrepreneurship, generative AI, websites and apps. Tools: Adobe, Canva, Procreate, Shopify, Office.
+- Languages: French (native), English (B2).
+- Interests: freestyle scooter (pro competition and coaching), 4L Trophy 2026 rally, fashion (creation and collecting — sneakers collector since a young age), music (analysis and creation), AI (creating apps).
+- Inspirations: skate culture, hip-hop, music and contemporary fashion; streetwear and luxury are central to his vision; loves discovering new designers and emerging trends.
+- Motto: "Think of a brand as a story."`;
+
+const T={
+fr:{navAgent:"Agent",navAbout:"À propos",kicker:"Communication · Mode · Luxe · IA",tag:"Penser une marque comme une histoire. Posez vos questions à mon attaché de presse IA.",role:"L'attaché de presse de Jules",bubbleIdle:"Lancez l'appel : JUL-E vous présente Jules, à voix haute.",start:"Parler à JUL-E",talk:"Appuyer pour parler",stop:"J'ai fini de parler",end:"Terminer",noVoice:"La voix n'est pas disponible sur ce navigateur : utilisez le chat juste en dessous.",down:"↓ Ou écrivez-lui",chatTitle:"Ou écrivez-lui",chatSub:"Même agent, même connaissance de Jules, à l'écrit. Pratique si vous ne pouvez pas parler.",placeholder:"Posez votre question sur Jules…",send:"Envoyer",aboutTitle:"À propos",aboutSub:"de moi",aboutIntro:"Jeune communicant et entrepreneur, Jules est en Master Marketing Stratégique à l'EFAP Paris, avec un semestre à NYIT à New York en 2027. Fondateur de la marque de vêtements ÉPISODE. et de l'agence Provencom, il a travaillé pour des maisons comme Zilli et Barnes Miami. Sa conviction : penser une marque comme une histoire.",drop:"pièces numérotées et signées pour le premier drop ÉPISODE., vendues en ligne et chez un revendeur à Aix-en-Provence.",pfSub2:"mes projets",pfSub:"Cliquez sur un projet pour voir les planches du portfolio en grand.",close:"Fermer",exp:"Expériences",edu:"Formation",skillsT:"Compétences",toolsT:"Outils",langsT:"Langues",intT:"Centres d'intérêt",ctSub:"pour un nouvel ÉPISODE.",footer:"Jules Beaume · Paris / Aix-en-Provence → New York · Site et agent IA réalisés pour le Personal Voice Agent Challenge",
+greet:"Bonjour, je suis JUL-E, l'attaché de presse de Jules Beaume. Que voulez-vous savoir sur lui ?",
+s:{listening:"À L'ÉCOUTE",thinking:"RÉFLEXION…",speaking:"JUL-E PARLE",ready:"À VOUS DE PARLER",ended:"APPEL TERMINÉ",denied:"Micro refusé : utilisez le chat ci-dessous."},
+you:"Vous",chips:["Qui est Jules ?","C'est quoi ÉPISODE. ?","Parle-moi de ses expériences dans le luxe","Pourquoi New York ?"],
+facts:[["Basé à","Paris / Aix-en-Provence → New York en 2027"],["Formation","Master Marketing Stratégique, EFAP Paris (2025–2027), semestre à NYIT"],["Fondateur","ÉPISODE. (marque de vêtements) · Provencom (agence de com)"],["Expériences","Les Quatre Tours · Atelier Mirabeau · Barnes Miami · Maison Zilli"],["Certification","Inside LVMH : Création & Branding"],["Ambition","Direction artistique et stratégie de marque, mode & luxe"]],
+insp:[["Inspirations","Skate culture, hip-hop, musique et mode contemporaine. Le streetwear et le luxe sont au centre de sa vision."],["Sneakers & mode","Collectionneur de sneakers depuis tout jeune, il aime dénicher de nouveaux créateurs et les tendances émergentes."],["Sport & aventure","Trottinette freestyle en compétition et coach pour enfants, et équipage du 4L Trophy 2026."]],
+proj:[["ÉPISODE.","Marque de vêtements créée de A à Z : identité, collections, Shopify, direction artistique des shootings. Premier drop de 50 pièces numérotées.",[8,7]],["Provencom","Agence de communication : stratégie digitale, sites web, branding et accompagnement de clients, de la restauration à la mode.",[9]],["Portraits de marques","Atelier Mirabeau, ÉPISODE., Provencom : des identités de marque fortes entre stratégie, direction artistique et contenus.",[3]],["Expériences","Zilli, Barnes Miami, Atelier Mirabeau : du luxe à l'événementiel.",[5]],["Réalisations","Shootings, collections, 4L Trophy : une sélection de projets en images.",[7]],["Inspirations","Skate culture, hip-hop, musique, sneakers et mode contemporaine.",[6]],["Parcours & compétences","Formation, spécialisations et compétences clés.",[2,4]]],
+exp:[["2026","Les Quatre Tours — Stage (6 mois) puis CDD","Stratégie digitale, contenus, community management, print et projets IA."],["Depuis 2026","ÉPISODE. — Fondateur","Marque de vêtements : stratégie, direction artistique, design produit, e-commerce Shopify, marketing et contenus."],["2025","Provencom — Fondateur & directeur","Sites web, stratégie marketing, branding et campagnes digitales."],["2025","Atelier Mirabeau — Stage (3 mois)","Community management, organisation de shootings, stratégie de communication."],["2024","Barnes International, Miami — Chargé de communication (stage)","Communication d'une agence immobilière de luxe : newsletter, contenus digitaux, social media."],["2023","Maison Zilli, Lyon — Stage","Rédaction du book de la nouvelle collection et formation des vendeurs."],["Depuis 2022","Educ Sports 13 — Coach sports de glisse","Encadrement d'enfants en trottinette freestyle (niveau championnat de France)."]],
+edu:[["2025 – 2027","EFAP Paris — Master Marketing Stratégique","Dont semestre à NYIT, New York (janvier – septembre 2027)."],["2025","Inside LVMH — Création & Branding","Certification, avec IA générative et prompt engineering."],["2022 – 2025","IUT d'Aix-Marseille — BUT GEA, parcours GEMA","Gestion, entrepreneuriat et management d'activités."]],
+skills:["Stratégie de marque","Storytelling","Identité visuelle","Réseaux sociaux","Création de contenus","Gestion de projets","Partenariats","Événementiel","IA générative","Sites web & apps"],
+langs:["Français — natif","Anglais — B2"],ints:["Trottinette freestyle","4L Trophy 2026","Mode & sneakers","Musique","IA"]},
+en:{navAgent:"Agent",navAbout:"About",kicker:"Communication · Fashion · Luxury · AI",tag:"Think of a brand as a story. Ask my AI press attaché anything.",role:"Jules' press attaché",bubbleIdle:"Start the call: JUL-E introduces Jules, out loud.",start:"Talk to JUL-E",talk:"Tap to speak",stop:"I'm done speaking",end:"End call",noVoice:"Voice isn't available in this browser: use the chat just below.",down:"↓ Or write to him",chatTitle:"Or write to him",chatSub:"Same agent, same knowledge of Jules, in writing. Handy when you can't talk.",placeholder:"Ask anything about Jules…",send:"Send",aboutTitle:"About",aboutSub:"me",aboutIntro:"A young communicator and entrepreneur, Jules is doing a Master's in Strategic Marketing at EFAP Paris, with a semester at NYIT in New York in 2027. Founder of the clothing brand ÉPISODE. and the agency Provencom, he has worked for houses like Zilli and Barnes Miami. His belief: think of a brand as a story.",drop:"numbered and signed pieces for ÉPISODE.'s first drop, sold online and through a retailer in Aix-en-Provence.",pfSub2:"my projects",pfSub:"Click a project to see the portfolio boards full size.",close:"Close",exp:"Experience",edu:"Education",skillsT:"Skills",toolsT:"Tools",langsT:"Languages",intT:"Interests",ctSub:"for a new ÉPISODE.",footer:"Jules Beaume · Paris / Aix-en-Provence → New York · Website and AI agent made for the Personal Voice Agent Challenge",
+greet:"Hi, I'm JUL-E, Jules Beaume's press attaché. What would you like to know about him?",
+s:{listening:"LISTENING",thinking:"THINKING…",speaking:"JUL-E IS SPEAKING",ready:"YOUR TURN",ended:"CALL ENDED",denied:"Microphone blocked: use the chat below."},
+you:"You",chips:["Who is Jules?","What is ÉPISODE.?","Tell me about his luxury experience","Why New York?"],
+facts:[["Based in","Paris / Aix-en-Provence → New York in 2027"],["Education","Master in Strategic Marketing, EFAP Paris (2025–2027), semester at NYIT"],["Founder","ÉPISODE. (clothing brand) · Provencom (agency)"],["Experience","Les Quatre Tours · Atelier Mirabeau · Barnes Miami · Maison Zilli"],["Certification","Inside LVMH: Creation & Branding"],["Ambition","Art direction and brand strategy, fashion & luxury"]],
+insp:[["Inspirations","Skate culture, hip-hop, music and contemporary fashion. Streetwear and luxury sit at the heart of his vision."],["Sneakers & fashion","A sneaker collector since he was young, he loves finding new designers and emerging trends."],["Sport & adventure","Competitive freestyle scooter rider and kids' coach, and a 4L Trophy 2026 crew member."]],
+proj:[["ÉPISODE.","Clothing brand built from A to Z: identity, collections, Shopify, art direction of shoots. First drop of 50 numbered pieces.",[8,7]],["Provencom","Communication agency: digital strategy, websites, branding and client support, from restaurants to fashion.",[9]],["Brand portraits","Atelier Mirabeau, ÉPISODE., Provencom: strong brand identities blending strategy, art direction and content.",[3]],["Experience","Zilli, Barnes Miami, Atelier Mirabeau: from luxury to events.",[5]],["Selected work","Shoots, collections, 4L Trophy: a selection of projects in pictures.",[7]],["Inspirations","Skate culture, hip-hop, music, sneakers and contemporary fashion.",[6]],["Path & skills","Education, specialisations and key skills.",[2,4]]],
+exp:[["2026","Les Quatre Tours — Internship (6 months) then fixed-term contract","Digital strategy, content, community management, print and AI projects."],["Since 2026","ÉPISODE. — Founder","Clothing brand: strategy, art direction, product design, Shopify e-commerce, marketing and content."],["2025","Provencom — Founder & director","Websites, marketing strategy, branding and digital campaigns."],["2025","Atelier Mirabeau — Internship (3 months)","Community management, organising shoots, communication strategy."],["2024","Barnes International, Miami — Communication officer (intern)","Communication for a luxury real-estate agency: newsletter, digital content, social media."],["2023","Maison Zilli, Lyon — Internship","Wrote the book of the new collection and trained sales staff."],["Since 2022","Educ Sports 13 — Board-sports coach","Coaching kids in freestyle scooter (French championship level)."]],
+edu:[["2025 – 2027","EFAP Paris — Master in Strategic Marketing","Including a semester at NYIT, New York (January – September 2027)."],["2025","Inside LVMH — Creation & Branding","Certification, with generative AI and prompt engineering."],["2022 – 2025","IUT Aix-Marseille — BUT GEA, GEMA track","Business management, entrepreneurship and management."]],
+skills:["Brand strategy","Storytelling","Visual identity","Social media","Content creation","Project management","Partnerships","Events","Generative AI","Websites & apps"],
+langs:["French — native","English — B2"],ints:["Freestyle scooter","4L Trophy 2026","Fashion & sneakers","Music","AI"]}
+};
+const IMGS=["p-01","p-02","p-03","p-04","p-05","p-06","p-07","p-09","p-11","p-10"].map(n=>`img/${n}.jpg`);
+/* indexes: 0 cover,1 about,2 parcours,3 portraits,4 compétences,5 expériences,6 inspirations,7 réalisations,8 épisode,9 provencom */
+const TOOLS=["Adobe","Canva","Procreate","Shopify","Office"];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang=(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en";
+try{const s=localStorage.getItem("jule-lang");if(s)lang=s}catch(e){}
+const history=[];
+let dict=null,tts=null,sample=null,callOn=false,heard="",silence=null,rec=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const call=$("#call"),btn=$("#mainBtn"),endBtn=$("#endBtn");
+
+function render(){
+  const L=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(L[k]!==undefined)el.textContent=L[k]});
+  $("#q").placeholder=L.placeholder;
+  if(!callOn){btn.textContent=L.start;$("#bubble").textContent=L.bubbleIdle}
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("#facts").innerHTML=L.facts.map(([h,p])=>`<div class="fact"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+  $("#insp").innerHTML=L.insp.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+  $("#grid").innerHTML=L.proj.map(([h,p,ims])=>`<button class="card" type="button" data-i="${ims[0]}"><img loading="lazy" src="${IMGS[ims[0]]}" alt="${esc(h)}"><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></button>`).join("");
+  const item=([w,b,p])=>`<div class="item"><span class="when">${esc(w)}</span><b>${esc(b)}</b>${p?`<p>${esc(p)}</p>`:""}</div>`;
+  $("#exp").innerHTML=L.exp.map(item).join("");$("#edu").innerHTML=L.edu.map(item).join("");
+  const tags=a=>a.map(t=>`<span>${esc(t)}</span>`).join("");
+  $("#skills").innerHTML=tags(L.skills);$("#tools").innerHTML=tags(TOOLS);$("#langs").innerHTML=tags(L.langs);$("#ints").innerHTML=tags(L.ints);
+  $("#chips").innerHTML=L.chips.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join("");
+  if(!history.length){$("#log").innerHTML="";addMsg("bot",L.greet)}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("jule-lang",lang)}catch(e){}history.length=0;render()}));
+
+/* ---------- brain ---------- */
+const fallback=q=>{
+  const t=q.toLowerCase(),fr=lang==="fr";
+  const R=[
+    [/[ée]pisode|marque|brand|drop|v[êe]tement|cloth|shopify/,fr?"ÉPISODE. est la marque de vêtements que Jules a créée de A à Z : storytelling, direction artistique, design produit et boutique Shopify. Le premier drop, 50 pièces numérotées et signées, est vendu en ligne et chez un revendeur à Aix-en-Provence.":"ÉPISODE. is the clothing brand Jules built from A to Z: storytelling, art direction, product design and a Shopify store. The first drop, 50 numbered and signed pieces, is sold online and through a retailer in Aix-en-Provence."],
+    [/provencom|agence|agency/,fr?"Provencom est l'agence de communication que Jules a fondée en 2025 : sites web, stratégie digitale, branding et campagnes, pour des clients allant de la restauration à la mode et à l'événementiel.":"Provencom is the communication agency Jules founded in 2025: websites, digital strategy, branding and campaigns, for clients from restaurants to fashion and events."],
+    [/new york|nyit|usa|[ée]tats|america/,fr?"Jules part à New York de janvier à septembre 2027 pour un semestre à NYIT, dans le cadre de son Master à l'EFAP. Son objectif : s'y installer et y développer ÉPISODE. et ses autres projets.":"Jules is heading to New York from January to September 2027 for a semester at NYIT, as part of his Master's at EFAP. His goal: settle there and grow ÉPISODE. and his other projects."],
+    [/luxe|luxury|zilli|barnes|miami|lvmh/,fr?"Côté luxe, Jules a rédigé le book de la nouvelle collection et formé les vendeurs chez Maison Zilli, puis géré la communication de Barnes à Miami, agence immobilière de luxe. Il est aussi certifié Inside LVMH en Création & Branding.":"On the luxury side, Jules wrote the new collection's book and trained sales staff at Maison Zilli, then handled communication for Barnes in Miami, a luxury real-estate agency. He also holds the Inside LVMH certification in Creation & Branding."],
+    [/quatre tours|mirabeau|exp|stage|intern|travail|work|job/,fr?"Jules a travaillé chez Les Quatre Tours (stage puis CDD en stratégie digitale et projets IA), Atelier Mirabeau (community management et shootings), Barnes Miami et Maison Zilli. Il coache aussi des enfants en trottinette freestyle depuis 2022.":"Jules has worked at Les Quatre Tours (internship then contract in digital strategy and AI projects), Atelier Mirabeau (community management and shoots), Barnes Miami and Maison Zilli. He has also coached kids in freestyle scooter since 2022."],
+    [/[ée]tud|stud|[ée]cole|school|efap|master|formation|educ|but|iut/,fr?"Jules est en Master Marketing Stratégique à l'EFAP Paris (2025–2027), avec un semestre à NYIT à New York. Avant, il a fait un BUT GEA parcours GEMA à l'IUT d'Aix-Marseille, et il est certifié Inside LVMH.":"Jules is doing a Master's in Strategic Marketing at EFAP Paris (2025–2027), with a semester at NYIT in New York. Before that, he did a BUT GEA (GEMA track) at IUT Aix-Marseille, and he holds the Inside LVMH certification."],
+    [/comp[ée]t|skill|outil|tool|ia\b|ai\b|adobe/,fr?"Jules maîtrise la stratégie de marque, le storytelling, les réseaux sociaux, la création de contenus et l'IA générative, sites et apps compris. Ses outils : Adobe, Canva, Procreate, Shopify et Office.":"Jules is skilled in brand strategy, storytelling, social media, content creation and generative AI, including websites and apps. His tools: Adobe, Canva, Procreate, Shopify and Office."],
+    [/inspi|musique|music|hip|skate|sneaker|passion|hobb|int[ée]r[êe]t|sport|trott|scooter|4l/,fr?"Jules s'inspire de la skate culture, du hip-hop, de la musique et de la mode contemporaine. Collectionneur de sneakers, il fait de la trottinette freestyle en compétition et participe au 4L Trophy 2026.":"Jules draws on skate culture, hip-hop, music and contemporary fashion. A sneaker collector, he rides freestyle scooter competitively and is part of the 4L Trophy 2026."],
+    [/langu|anglais|english/,fr?"Jules parle français (langue maternelle) et anglais (B2).":"Jules speaks French (native) and English (B2)."],
+    [/contact|mail|joindre|reach|linkedin/,fr?"Vous pouvez écrire à Jules à jules.beaume@gmail.com, ou le trouver sur LinkedIn : Jules Beaume.":"You can email Jules at jules.beaume@gmail.com or find him on LinkedIn: Jules Beaume."]
+  ];
+  for(const [re,a] of R)if(re.test(t))return a;
+  return fr?"Jules Beaume, 22 ans, est en Master Marketing Stratégique à l'EFAP, fondateur de la marque ÉPISODE. et de l'agence Provencom, et vise la direction artistique et la stratégie de marque dans la mode et le luxe. Vous voulez parler de ses projets, de ses expériences ou de New York ?":"Jules Beaume, 22, is a Strategic Marketing Master's student at EFAP, founder of the brand ÉPISODE. and the agency Provencom, aiming for art direction and brand strategy in fashion and luxury. Want to hear about his projects, his experience or New York?";
+};
+function buildPrompt(voice){
+  const conv=history.slice(-12).map(m=>`${m.role==="user"?"Visitor":"JUL-E"}: ${m.text}`).join("\n");
+  return `You are JUL-E, the AI press attaché of Jules Beaume (male, he/him), on his personal website. Never call yourself an assistant.
+Tone: elegant, confident, warm, a little streetwear-cool, like a press officer for a fashion house. Answer ONLY in ${lang==="fr"?"French":"English"}.
+${voice?"Your answer will be spoken aloud: 1 to 3 short sentences, no lists, no markdown, no emojis.":"Keep it to 2 to 4 sentences, plain text, no markdown."}
+Use ONLY the facts below. If something isn't there, say you don't have that detail and suggest emailing Jules at jules.beaume@gmail.com. Never give out a phone number.
+${KB}
+
+Conversation so far:
+${conv}
+JUL-E:`;
+}
+async function ask(q,voice){
+  history.push({role:"user",text:q});
+  let a="";
+  try{
+    if(sample){a=(await sample(buildPrompt(voice),{cache:false,modelTier:"quick"})).text}
+    else if(GEMINI_API_KEY){
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:buildPrompt(voice)}]}]})});
+      const j=await r.json();a=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||"";
+    }
+  }catch(e){a=""}
+  a=(a||fallback(q)).trim().replace(/\*\*/g,"");
+  history.push({role:"bot",text:a});
+  return a;
+}
+
+/* ---------- chat ---------- */
+function addMsg(who,text){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;$("#log").appendChild(d);$("#log").scrollTop=1e6;return d}
+async function sendChat(q){
+  q=q.trim();if(!q)return;addMsg("me",q);$("#q").value="";
+  const w=addMsg("bot","…");w.textContent=await ask(q,false);$("#log").scrollTop=1e6;
+}
+$("#form").addEventListener("submit",e=>{e.preventDefault();sendChat($("#q").value)});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)sendChat(b.textContent)});
+
+/* ---------- voice ---------- */
+const setS=(s,label)=>{call.dataset.s=s;$("#status").textContent=label??(T[lang].s[s]||"")};
+function show(you,text){const b=$("#bubble");b.innerHTML="";if(you){const y=document.createElement("span");y.className="you";y.textContent=`${T[lang].you} : ${you}`;b.appendChild(y)}b.appendChild(document.createTextNode(text))}
+function speak(text){
+  setS("speaking");
+  const done=()=>{if(callOn){setS("ready");btn.textContent=T[lang].talk}};
+  if(tts)return tts.speak(text,{voice:"rounded",language:lang==="fr"?"fr-FR":"en"}).then(done,done);
+  if("speechSynthesis" in window)return new Promise(res=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==="fr"?"fr-FR":"en-US";const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(lang));const v=vs.find(v=>/thomas|daniel|nicolas|paul|male|homme|guy|alex|fred/i.test(v.name))||vs[0];if(v)u.voice=v;u.onend=u.onerror=()=>{done();res()};speechSynthesis.speak(u)});
+  done();return Promise.resolve();
+}
+async function answerVoice(q){
+  if(!q.trim()){setS("ready");btn.textContent=T[lang].talk;return}
+  show(q,"…");setS("thinking");addMsg("me",q);
+  const a=await ask(q,true);show(q,a);addMsg("bot",a);await speak(a);
+}
+function stopListening(){clearTimeout(silence);if(dict)dict.stop().catch(()=>{});else if(rec)try{rec.stop()}catch(e){}}
+function listen(){
+  heard="";setS("listening");btn.textContent=T[lang].stop;
+  if(tts)try{tts.stop()}catch(e){}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  if(dict){dict.start().catch(()=>{setS("idle",T[lang].s.denied);btn.textContent=T[lang].talk});return}
+  if(SR){rec=new SR();rec.lang=lang==="fr"?"fr-FR":"en-US";rec.interimResults=true;rec.continuous=false;
+    rec.onresult=e=>{let f="",p="";for(const r of e.results)(r.isFinal?(f+=r[0].transcript):(p+=r[0].transcript));heard=f||p;show(heard,"")};
+    rec.onerror=e=>{if(e.error==="not-allowed")setS("idle",T[lang].s.denied)};
+    rec.onend=()=>{if(call.dataset.s==="listening")answerVoice(heard)};
+    try{rec.start()}catch(e){}}
+}
+btn.addEventListener("click",()=>{
+  if(!callOn){callOn=true;endBtn.hidden=false;const g=T[lang].greet;show("",g);speak(g);return}
+  const s=call.dataset.s;
+  if(s==="listening"){stopListening();if(!dict&&!rec)answerVoice(heard);return}
+  if(s!=="thinking")listen();
+});
+endBtn.addEventListener("click",()=>{callOn=false;stopListening();if(tts)try{tts.stop()}catch(e){};if("speechSynthesis" in window)speechSynthesis.cancel();setS("ended");btn.textContent=T[lang].start;endBtn.hidden=true});
+
+/* ---------- lightbox ---------- */
+const lb=$("#lb"),track=$("#track");
+track.innerHTML=IMGS.map((s,i)=>`<figure><img loading="lazy" src="${s}" alt="Planche ${i+1}"></figure>`).join("");
+const go=d=>track.scrollBy({left:d*track.clientWidth,behavior:"smooth"});
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;lb.classList.add("open");requestAnimationFrame(()=>track.children[+c.dataset.i].scrollIntoView({inline:"center"}));$("#close").focus()});
+$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);$("#close").onclick=()=>lb.classList.remove("open");
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+
+render();
+
+/* ---------- Claude capabilities (when hosted as a Claude artifact) ---------- */
+if(window.claude&&claude.use){
+  claude.use("sample").then(s=>{if(s)sample=s});
+  claude.use("tts").then(t=>{if(t)tts=t});
+  claude.use("dictation").then(d=>{if(!d)return;dict=d;
+    d.onPartial(({text})=>show((heard+" "+text).trim(),""));
+    d.onFinal(({text})=>{heard=(heard+" "+text).trim();show(heard,"");clearTimeout(silence);silence=setTimeout(()=>d.stop().catch(()=>{}),1600)});
+    d.onState(({state})=>{if(state==="idle"&&call.dataset.s==="listening")answerVoice(heard)});
+  });
+}
+setTimeout(()=>{if(!dict&&!SR)$("#voiceNote").hidden=false},10500);
+}
+</script>
+</body>
+</html>
